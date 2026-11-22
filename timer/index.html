@@ -733,10 +733,9 @@ words (focus time / social break); no other copy. {%- endcomment -%} {%- assign 
         disp.classList.remove("show-cursor");
       }, 1500);
     });
-    document.addEventListener("fullscreenchange", function () {
-      // Esc in fullscreen is swallowed by the browser; leaving fullscreen = leaving the display
-      if (!document.fullscreenElement && st) end();
-    });
+    // Leaving fullscreen (switching tabs or apps, or the browser's own Esc) does
+    // NOT end the session: the timer keeps counting as long as this tab is open.
+    // Esc pressed outside fullscreen, or a double-click, still ends it.
     document.addEventListener("keydown", function (ev) {
       if (!st) return;
       if (ev.metaKey || ev.ctrlKey || ev.altKey) return;

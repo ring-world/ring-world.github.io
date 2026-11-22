@@ -2,7 +2,17 @@ time: 2–5pm
 location: CIC 1203
 location_note: ""
 socratica_url: https://www.socratica.info/
-playlist_url: https://open.spotify.com/playlist/51lbAXQjYCA5gz1RZvVFnO
+# /playlists/ cards. Titles and covers are Spotify's own (oEmbed), in this order.
+playlists:
+  - title: Ringworld Radio — Vol. 1
+    url: https://open.spotify.com/playlist/51lbAXQjYCA5gz1RZvVFnO
+    cover: https://mosaic.scdn.co/300/ab67616d00001e027aec30224f8a84165cdd07b1ab67616d00001e029effb26eea559ce6f3fed751ab67616d00001e02a6f6056c9ded5242ca245c56ab67616d00001e02e3685463e9a139c239030e31
+  - title: Ringworld Radio — Vol. 2
+    url: https://open.spotify.com/playlist/27S7F0xH4Z5fFpCioanHNd
+    cover: https://mosaic.scdn.co/300/ab67616d00001e02391d8b7f4d327cb0ec4f0aefab67616d00001e024b979bf5f9665b1fcaaae381ab67616d00001e0252501e69190f5d7b6c9f7ab3ab67616d00001e025293681f1d72c22430e382e0
+  - title: Post-Rock Mix Clone
+    url: https://open.spotify.com/playlist/0uQmJFw1L4i7xoKpJeqqNR
+    cover: https://mosaic.scdn.co/300/ab67616d00001e020f4b994c518581bf62157c38ab67616d00001e026703756b7688cd3fe525bb6aab67616d00001e02e4dc4249e3004d58d8deeab4ab67616d00001e02f86ff315db042f3eda9b6128
 blurb: >-
   A friendly community of tinkerers in Pittsburgh, PA—we meet every Sunday near
   CMU to work on the things we don't normally have time for.
