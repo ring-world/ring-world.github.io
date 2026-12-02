@@ -1,51 +1,90 @@
 ---
 layout: default
 permalink: /qr/
-title: Join the ringworld Discord
-description: Scan to join the ringworld Discord server.
+title: ringworld — Discord + Instagram
+description: Scan for the ringworld Discord server and Instagram.
 noindex: true
 ---
 
 {%- comment -%}
   Orphan page (2026-10-24): nothing links here; it exists to be put on a
-  screen or printed. Structure and wording follow the MLn /mln/qr/ page.
-  QR image is generated (python qrcode, ECC M) from the invite below — if the
-  invite changes, regenerate assets/img/discord_qr.png too.
+  screen or printed, so it must fit one screen without scrolling. The QR size
+  (--q) is bounded by viewport width AND height; masthead + footer stay.
+  QR images are generated (python qrcode, ECC M) from the links below — if a
+  link changes, regenerate assets/img/discord_qr.png / instagram_qr.png too.
 {%- endcomment -%}
 
 <section class="rw-shell rwq">
   <img class="rwq-buddy" src="{{ '/assets/img/sprites/ufo-alien.png' | relative_url }}" alt="" aria-hidden="true" />
-  <h1 class="rwq-title">Join the ringworld Discord</h1>
-
-  <a class="rwq-img" href="https://discord.gg/7cVJU8E8Wr" target="_blank" rel="noopener">
-    <img src="{{ '/assets/img/discord_qr.png' | relative_url }}" alt="QR code to join the ringworld Discord server" width="320" height="320" />
-  </a>
-
-  <a class="rwq-btn" href="https://discord.gg/7cVJU8E8Wr" target="_blank" rel="noopener">Open Discord invite ↗</a>
-  <p class="rwq-url">discord.gg/7cVJU8E8Wr</p>
+  <div class="rwq-codes">
+    <div class="rwq-item">
+      <h1 class="rwq-title">Join the ringworld Discord</h1>
+      <a class="rwq-img" href="https://discord.gg/7cVJU8E8Wr" target="_blank" rel="noopener">
+        <img src="{{ '/assets/img/discord_qr.png' | relative_url }}" alt="QR code to join the ringworld Discord server" width="320" height="320" />
+      </a>
+      <a class="rwq-btn" href="https://discord.gg/7cVJU8E8Wr" target="_blank" rel="noopener">Open Discord invite ↗</a>
+      <p class="rwq-url">discord.gg/7cVJU8E8Wr</p>
+    </div>
+    <div class="rwq-item">
+      <h2 class="rwq-title">ringworld Instagram</h2>
+      <a class="rwq-img" href="{{ site.data.ringworld.instagram_url }}" target="_blank" rel="noopener">
+        <img src="{{ '/assets/img/instagram_qr.png' | relative_url }}" alt="QR code for the ringworld Instagram" width="320" height="320" />
+      </a>
+      <a class="rwq-btn rwq-btn-ig" href="{{ site.data.ringworld.instagram_url }}" target="_blank" rel="noopener">Open Instagram ↗</a>
+      <p class="rwq-url">@{{ site.data.ringworld.instagram_handle }}</p>
+    </div>
+  </div>
 </section>
 
 <style>
+  body.rw-site {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+  .rw-main {
+    flex: 1;
+    display: flex;
+    padding: 0;
+  }
+  .rw-foot {
+    margin-top: 0;
+    padding: 0.6rem 0;
+  }
   .rwq {
+    --q: min(340px, 34vw, calc(100vh - 370px));
+    --q: min(340px, 34vw, calc(100dvh - 370px));
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     text-align: center;
-    padding-top: 2rem;
-    padding-bottom: 2rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
   }
   .rwq-buddy {
-    width: 5.5rem;
+    width: 4rem;
     animation: rwq-bob 3.2s ease-in-out infinite;
   }
+  .rwq-codes {
+    display: flex;
+    justify-content: center;
+    gap: clamp(1rem, 6vw, 5rem);
+  }
+  .rwq-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
   .rwq-title {
-    font: 700 clamp(1.6rem, 5vw, 2.2rem) / 1.2 var(--rw-display);
+    font: 700 clamp(1rem, 2.4vw, 1.6rem) / 1.2 var(--rw-display);
     color: var(--rw-ink);
-    margin: 0.6rem 0 1.5rem;
+    margin: 0.4rem 0 0.8rem;
   }
   .rwq-img {
     display: inline-block;
-    padding: 1rem;
+    padding: 0.7rem;
     background: #fff;
     border: 1px solid var(--rw-card-line);
     border-radius: 20px;
@@ -57,15 +96,13 @@ noindex: true
   }
   .rwq-img img {
     display: block;
-    width: 320px;
-    height: 320px;
-    max-width: 70vw;
-    max-height: 70vw;
+    width: var(--q);
+    height: var(--q);
   }
   .rwq-btn {
     display: inline-block;
-    margin: 1.75rem 0 0.5rem;
-    padding: 0.75rem 1.5rem;
+    margin: 1rem 0 0.4rem;
+    padding: 0.65rem 1.3rem;
     border-radius: 999px;
     background: #5865f2;
     color: #fff;
@@ -78,10 +115,46 @@ noindex: true
     text-decoration: none;
     background: #4752c4;
   }
+  .rwq-btn-ig {
+    background: #c13584;
+    box-shadow: 0 3px 0 #8a2460;
+  }
+  .rwq-btn-ig:hover {
+    background: #a82c72;
+  }
   .rwq-url {
     margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.3;
     font-family: var(--global-code-font-family, monospace);
     color: var(--rw-ink-soft);
+  }
+  /* phones: stack the two codes */
+  @media (max-width: 600px) and (orientation: portrait) {
+    .rwq {
+      --q: min(60vw, calc((100vh - 390px) / 2));
+      --q: min(60vw, calc((100dvh - 390px) / 2));
+    }
+    .rwq-buddy { display: none; }
+    .rwq-codes {
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .rwq-title { margin: 0 0 0.4rem; }
+    .rwq-img { padding: 0.4rem; border-radius: 14px; }
+    .rwq-btn { margin: 0.5rem 0 0.3rem; padding: 0.45rem 1rem; font-size: 0.85rem; }
+    .rwq-url { font-size: 0.8rem; }
+  }
+  /* short windows: spend the height on the codes */
+  @media (max-height: 620px) and (orientation: landscape) {
+    .rwq {
+      --q: min(340px, 34vw, calc(100vh - 225px));
+      --q: min(340px, 34vw, calc(100dvh - 225px));
+    }
+    .rwq-buddy, .rwq-btn { display: none; }
+    .rwq-url { margin-top: 0.5rem; }
+    .rwq-title { margin: 0 0 0.5rem; }
+    .rwq-img { padding: 0.4rem; border-radius: 14px; }
   }
   @keyframes rwq-bob {
     0%, 100% { transform: translateY(0) rotate(-4deg); }
