@@ -293,37 +293,72 @@ html:has(body.rw-site) {
 @media (max-width: 560px) {
   .rw-detail-sprite { width: 60px; top: -6px; }
 }
+/* ── landing ──────────────────────────────────────────────── */
+/* One reading column, centred under the banner. Three tiers, top to bottom:
+   the when/where card with the register button (the one call to action),
+   the About rows (schedule and rules first), then a quiet line of links.
+   Reworked 2026-12-10 from chips + blue pills + a three-column grid, which
+   had every element shouting at the same volume. */
+.rw-landing { max-width: 760px; }
+
 /* Type stays quiet on purpose. The hand-drawn banner and wordmark carry the
    personality; a display face competing with them made the page feel busy. */
 .rw-hero-lead {
-  font-size: 0.97rem;
-  line-height: 1.62;
+  font-size: 1.08rem;
+  line-height: 1.6;
   color: var(--rw-ink);
-  opacity: 0.88;
-  max-width: 64ch;
-  margin: 0 0 1rem;
+  max-width: 56ch;
+  margin: 0 0 1.4rem;
 }
 
-/* Luma register button — the landing's one call to action: a bigger, gold
-   cousin of the blue pill links, with the same springy lift. */
+/* When / where + register: the only card on the page, so it is the first
+   thing the eye lands on after the banner. */
+.rw-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 1.15rem 1.35rem;
+  border: 1px solid var(--rw-card-line);
+  border-radius: 16px;
+  background: var(--rw-card);
+}
+.rw-cta .rw-about-h { margin-bottom: 0.3rem; }
+.rw-cta-when {
+  margin: 0;
+  font-family: var(--rw-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  line-height: 1.25;
+}
+.rw-cta-where {
+  margin: 0.1rem 0 0;
+  font-size: 0.97rem;
+  color: var(--rw-ink-soft);
+}
+
+/* Luma register button — the page's one filled button. Gold with ink
+   lettering (white on this gold was too faint to read), a solid darker
+   edge underneath, and the same springy lift the old pill links had. */
 a.rw-register {
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
-  gap: 0.55rem;
-  margin: 0 0 1.1rem;
-  padding: 0.55rem 1.35rem 0.55rem 0.8rem;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.62rem 1.4rem 0.62rem 0.9rem;
   border-radius: 999px;
-  background: linear-gradient(180deg, #f0b452 0%, var(--rw-gold) 100%);
-  color: #fff;
+  background: #ecb04f;
+  color: var(--rw-ink);
   font-family: var(--rw-display);
   font-size: 1.02rem;
   font-weight: 700;
-  letter-spacing: 0.01em;
   text-decoration: none;
-  text-shadow: 0 1px 0 rgba(120, 70, 10, 0.35);
-  box-shadow: 0 3px 0 #a8701f, 0 6px 18px rgba(217, 155, 60, 0.28);
+  white-space: nowrap;
+  box-shadow: 0 3px 0 #b77d27;
   transition: transform 0.15s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.15s;
 }
+a.rw-register span { color: inherit; }
 a.rw-register img {
   width: 26px;
   height: 26px;
@@ -332,120 +367,95 @@ a.rw-register img {
 }
 a.rw-register:hover {
   transform: translateY(-2px);
-  color: #fff;
+  color: var(--rw-ink);
   text-decoration: none;
-  box-shadow: 0 5px 0 #a8701f, 0 10px 24px rgba(217, 155, 60, 0.36);
+  box-shadow: 0 5px 0 #b77d27;
 }
 a.rw-register:hover img { transform: translate(2px, -3px) rotate(-12deg) scale(1.15); }
-a.rw-register:active { transform: translateY(2px); box-shadow: 0 1px 0 #a8701f, 0 3px 10px rgba(217, 155, 60, 0.25); }
+a.rw-register:active { transform: translateY(2px); box-shadow: 0 1px 0 #b77d27; }
 a.rw-register:focus-visible { outline: 2px solid var(--rw-ring); outline-offset: 3px; }
 
-/* Chips, then the always-open About grid, one hairline under the whole block.
-   The "About ringworld" <details> toggle — and the absolute chip pinning that
-   existed to keep its summary still — was retired 2026-08-20: the page is
-   info-only now, so there is nothing to expand. */
-.rw-metarow {
-  margin: 0 0 1.7rem;
-  padding-bottom: 0.55rem;
-  border-bottom: 1px solid var(--rw-line);
-  font-family: var(--global-code-font-family, monospace);
-  font-size: 0.79rem;
-}
-.rw-metachips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.rw-chip {
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  padding: 0.2rem 0.7rem;
-  border: 1px solid var(--rw-line);
-  border-radius: 999px;
-  background: var(--rw-card);
-  opacity: 0.9;
-}
-/* the landing's pill links: the session timer at /timer/ and the Spotify playlist */
-.rw-metarow a.rw-timer-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-height: 28px;
-  padding: 0.2rem 0.85rem 0.2rem 0.45rem;
-  border-radius: 999px;
-  background: var(--rw-ring);
-  color: #fff;
-  font-family: var(--rw-display);
-  font-weight: 700;
-  text-decoration: none;
-  box-shadow: 0 2px 0 #2c5793;
-  transition: transform 0.15s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.15s;
-}
-.rw-metarow a.rw-timer-btn span { color: inherit; }
-.rw-timer-btn img {
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
-  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
-}
-.rw-metarow a.rw-timer-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 0 #2c5793; text-decoration: none; color: #fff; }
-.rw-timer-btn:hover img { transform: rotate(-15deg) scale(1.2); }
-.rw-metarow a.rw-timer-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #2c5793; }
-.rw-metarow a {
-  color: var(--rw-ring);
-  text-decoration: none;
-  font-weight: 600;
-}
-.rw-metarow a:hover { text-decoration: underline; }
-
-.rw-ig { display: inline-flex; flex-direction: column; gap: 0.4rem; }
-.rw-ig img {
-  width: 132px;
-  height: 132px;
-  padding: 0.4rem;
-  background: #fff;
-  border: 1px solid var(--rw-card-line);
-  border-radius: 12px;
-}
-
-/* ── "What's this?" — the always-open About grid ───────────── */
-.rw-about {
-  columns: 3 230px;
-  column-gap: 2.1rem;
-  margin: 0;
-  padding: 1.25rem 0 1.2rem;
-}
+/* ── About rows ───────────────────────────────────────────── */
+/* Always open (the "About ringworld" details toggle was retired 2026-08-20:
+   the page is info-only, so there is nothing to expand). Each section is a
+   row — small label on the left, content on the right — under a hairline. */
+.rw-about { margin: 0; }
 .rw-about-sec {
-  break-inside: avoid;
-  -webkit-column-break-inside: avoid;
-  margin: 0 0 1.35rem;
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: 0.4rem 1.5rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--rw-line);
 }
 .rw-about-h {
-  margin: 0 0 0.4rem;
+  margin: 0;
+  padding-top: 0.2rem;
   font-size: 0.71rem;
+  line-height: 1.5;
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--rw-ring);
   font-family: var(--global-code-font-family, monospace);
 }
-.rw-about-sec p { margin: 0 0 0.5rem; }
-.rw-about-sec p:last-child { margin-bottom: 0; }
+.rw-about-sec p { margin: 0; }
 .rw-about-sec ul { margin: 0; padding-left: 1.05rem; }
 .rw-about-sec li,
-.rw-about-sec p { font-size: 0.885rem; line-height: 1.55; opacity: 0.9; }
-.rw-about-sec li { margin-bottom: 0.35rem; }
+.rw-about-sec p { font-size: 0.93rem; line-height: 1.58; }
+.rw-about-sec li { margin-bottom: 0.4rem; }
 .rw-about-sec li:last-child { margin-bottom: 0; }
-.rw-sched {
-  margin: 0;
-  font-family: var(--global-code-font-family, monospace);
-  font-size: 0.82rem;
+.rw-about-sec li::marker { color: var(--rw-meadow); }
+.rw-sched { margin: 0; font-size: 0.93rem; }
+.rw-sched > div { display: flex; gap: 0.75rem; padding: 0.12rem 0; }
+.rw-sched dt {
+  flex: 0 0 4.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
-.rw-sched > div { display: flex; gap: 0.55rem; padding: 0.13rem 0; }
-.rw-sched dt { flex: 0 0 4.9rem; font-weight: 700; opacity: 0.9; }
-.rw-sched dd { margin: 0; opacity: 0.82; }
-@media (max-width: 576px) { .rw-about { columns: 1; } }
+.rw-sched dd { margin: 0; }
+
+/* The secondary links (session timer, playlists, Instagram): plain text
+   links with a small sprite each, last on the page. They were filled blue
+   pills until 2026-12-10 and competed with the register button. */
+.rw-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.6rem;
+  margin: 0;
+  padding: 1.15rem 0 0;
+}
+.rw-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 32px;
+  color: var(--rw-ring);
+  font-family: var(--rw-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.rw-links a span { color: inherit; }
+.rw-links img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.rw-links a:hover span { text-decoration: underline; }
+.rw-links a:hover img { transform: rotate(-15deg) scale(1.2); }
+.rw-links a:focus-visible { outline: 2px solid var(--rw-ring); outline-offset: 3px; }
+
+@media (max-width: 600px) {
+  .rw-hero-lead { font-size: 1rem; }
+  .rw-cta { flex-direction: column; align-items: stretch; padding: 1rem 1.05rem 1.15rem; }
+  .rw-about-sec { grid-template-columns: minmax(0, 1fr); }
+  .rw-about-h { padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  a.rw-register, a.rw-register img, .rw-links img { transition: none; }
+  a.rw-register:hover, a.rw-register:hover img, .rw-links a:hover img { transform: none; }
+}
 
 /* ── section headers ──────────────────────────────────────── */
 .rw-sec { margin: 0 0 2.4rem; }
