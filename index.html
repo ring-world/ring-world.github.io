@@ -32,6 +32,21 @@ description: A friendly community of tinkerers in Pittsburgh, PA — we meet eve
       comment here — Liquid strips it from the build, but Prettier parses
       the source as HTML and an unclosed tag breaks its whole parse.
     {%- endcomment -%}
+    {%- comment -%}
+      Luma checkout: Luma's script binds any data-luma-action="checkout"
+      element and opens its modal on click. The luma-checkout--button class
+      is left off on purpose so the button wears the site's own skin.
+    {%- endcomment -%}
+    <a
+      class="rw-register"
+      href="https://luma.com/event/evt-r2Px10gk43EVwKS"
+      data-luma-action="checkout"
+      data-luma-event-id="evt-r2Px10gk43EVwKS">
+      <img src="{{ '/assets/img/sprites/rocket.png' | relative_url }}" alt="" aria-hidden="true" />
+      <span>Register for Event</span>
+    </a>
+    <script id="luma-checkout" src="https://embed.lu.ma/checkout-button.js" defer></script>
+
     <div class="rw-metarow">
       <span class="rw-metachips">
         <span class="rw-chip">Sundays · {{ site.data.ringworld.time }}</span>

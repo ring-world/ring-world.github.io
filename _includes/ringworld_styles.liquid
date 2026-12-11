@@ -304,6 +304,42 @@ html:has(body.rw-site) {
   margin: 0 0 1rem;
 }
 
+/* Luma register button — the landing's one call to action: a bigger, gold
+   cousin of the blue pill links, with the same springy lift. */
+a.rw-register {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1.1rem;
+  padding: 0.55rem 1.35rem 0.55rem 0.8rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f0b452 0%, var(--rw-gold) 100%);
+  color: #fff;
+  font-family: var(--rw-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  text-shadow: 0 1px 0 rgba(120, 70, 10, 0.35);
+  box-shadow: 0 3px 0 #a8701f, 0 6px 18px rgba(217, 155, 60, 0.28);
+  transition: transform 0.15s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.15s;
+}
+a.rw-register img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+a.rw-register:hover {
+  transform: translateY(-2px);
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 5px 0 #a8701f, 0 10px 24px rgba(217, 155, 60, 0.36);
+}
+a.rw-register:hover img { transform: translate(2px, -3px) rotate(-12deg) scale(1.15); }
+a.rw-register:active { transform: translateY(2px); box-shadow: 0 1px 0 #a8701f, 0 3px 10px rgba(217, 155, 60, 0.25); }
+a.rw-register:focus-visible { outline: 2px solid var(--rw-ring); outline-offset: 3px; }
+
 /* Chips, then the always-open About grid, one hairline under the whole block.
    The "About ringworld" <details> toggle — and the absolute chip pinning that
    existed to keep its summary still — was retired 2026-08-20: the page is
